@@ -147,7 +147,10 @@ class LanShareHandler(BaseHTTPRequestHandler):
         with path.open("rb") as f:
             if start > 0:
                 f.seek(start)
-            shutil.copyfileobj(f, self.wfile, length=256 * 1024)
+            try:
+                shutil.copyfileobj(f, self.wfile, length=256 * 1024)
+            except (ConnectionResetError, BrokenPipeError):
+                pass
 
     def _handle_upload(self) -> None:
         content_type = self.headers.get("Content-Type", "")
