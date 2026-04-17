@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{ title }}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #f7f4ed;
+      --offwhite: #fcfbf8;
+      --ink: 28, 28, 28;
+      --text: rgba(var(--ink), 0.83);
+      --muted: rgba(var(--ink), 0.40);
+      --tint-03: rgba(var(--ink), 0.03);
+      --tint-04: rgba(var(--ink), 0.04);
+      --border: #eceae4;
+      --border-strong: rgba(var(--ink), 0.40);
+      --ring: rgba(59,130,246,0.50);
+      --focus-shadow: rgba(0,0,0,0.10) 0px 4px 12px;
+      --btn-inset: rgba(255,255,255,0.20) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.20) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px;
+      --font: "Camera Plain Variable", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(850px 520px at 18% 14%, rgba(255, 162, 84, 0.14), transparent 58%),
+                  radial-gradient(820px 540px at 78% 8%, rgba(74, 157, 255, 0.12), transparent 60%),
+                  radial-gradient(820px 560px at 68% 78%, rgba(255, 92, 160, 0.10), transparent 62%),
+                  var(--cream);
+      font-family: var(--font);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 18px 64px; }
+    a { color: rgba(var(--ink), 1); text-decoration: underline; text-decoration-color: rgba(var(--ink), 0.35); text-underline-offset: 3px; word-break: break-all; }
+    a:hover { text-decoration-color: rgba(var(--ink), 0.70); }
+    .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 10px 0 18px; }
+    .brand { display: grid; gap: 6px; }
+    .title { font-size: 46px; line-height: 1.05; letter-spacing: -1.2px; margin: 0; font-weight: 600; color: rgba(var(--ink), 1); }
+    @media (max-width: 560px) { .title { font-size: 38px; letter-spacing: -0.9px; } }
+    .subtitle { margin: 0; color: rgba(var(--ink), 0.82); font-size: 16px; line-height: 1.5; max-width: 58ch; }
+    .chip { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--border); background: var(--tint-03); padding: 10px 14px; border-radius: 9999px; font-family: var(--font); font-size: 14px; color: rgba(var(--ink), 0.82); }
+    .dot { width: 10px; height: 10px; border-radius: 9999px; background: rgba(var(--ink), 1); opacity: .12; }
+    .row { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 920px) { .row { grid-template-columns: 1fr 1fr; gap: 18px; } }
+    .card { border: 1px solid var(--border); background: var(--cream); border-radius: 12px; padding: 16px; }
+    .card h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.25; font-weight: 400; color: rgba(var(--ink), 1); }
+    .muted { color: rgba(var(--ink), 0.82); }
+    .address { display: grid; gap: 12px; }
+    .addrline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .code { font-family: var(--mono); background: var(--tint-03); border: 1px solid var(--border); padding: 10px 12px; border-radius: 6px; flex: 1; min-width: 240px; color: rgba(var(--ink), 1); }
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    button { appearance: none; border: 1px solid transparent; background: transparent; color: rgba(var(--ink), 1); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-family: var(--font); font-size: 16px; line-height: 1.5; transition: opacity .12s ease, box-shadow .12s ease, transform .12s ease, border-color .12s ease; }
+    button:active { opacity: .80; transform: translateY(0); }
+    button[disabled] { opacity: .55; cursor: not-allowed; }
+    .btn-primary { background: rgba(var(--ink), 1); color: var(--offwhite); box-shadow: var(--btn-inset); }
+    .btn-primary:hover { opacity: .92; }
+    .btn-ghost { border-color: var(--border-strong); background: transparent; }
+    .btn-ghost:hover { box-shadow: var(--focus-shadow); }
+    .btn-pill { border-radius: 9999px; padding: 8px 14px; font-size: 14px; }
+    .btn-danger { border-color: rgba(225,29,72,0.45); color: rgba(225,29,72,1); }
+    .btn-danger:hover { box-shadow: rgba(225,29,72,0.16) 0px 6px 18px; }
+    .drop { border: 1px solid var(--border); background: var(--tint-03); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+    .drop.dragover { background: var(--tint-04); border-color: var(--border-strong); }
+    input[type=file] { width: 100%; font-family: var(--font); font-size: 14px; color: rgba(var(--ink), 1); }
+    input[type=file]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 6px; }
+    .statusline { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .meter { width: 100%; height: 10px; border-radius: 9999px; background: var(--tint-04); overflow: hidden; border: 1px solid var(--border); }
+    .bar { height: 100%; width: 0%; background: rgba(var(--ink), 1); opacity: .18; border-radius: 9999px; transition: width .2s ease; }
+    .filecard { margin-top: 18px; }
+    .toolbar { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 10px; }
+    .search { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .search input { width: min(520px, 74vw); padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--cream); color: rgba(var(--ink), 1); font-family: var(--mono); font-size: 14px; }
+    .search input:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; box-shadow: var(--focus-shadow); }
+    table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--cream); }
+    thead th { position: sticky; top: 0; background: var(--cream); font-size: 14px; font-weight: 400; color: rgba(var(--ink), 1); }
+    th, td { text-align: left; padding: 12px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:hover { background: var(--tint-03); }
+    .fname { font-family: var(--mono); font-size: 14px; }
+    .foot { margin-top: 16px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: rgba(var(--ink), 0.83); font-size: 14px; }
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: rgba(var(--ink), 1); color: var(--offwhite); padding: 10px 12px; border-radius: 9999px; box-shadow: var(--btn-inset); font-family: var(--font); font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(-2px); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <h1 class="title">LanShare</h1>
+      <p class="subtitle">温暖、克制、可读的局域网互传。{{ now }}</p>
+    </div>
+    <div class="chip"><span class="dot"></span><span>{{ entries|length }} 个文件</span></div>
+  </div>
+
+  <div class="row">
+    <section class="card address">
+      <h2>访问地址</h2>
+      <div class="addrline">
+        <div class="code" id="addrText">{{ base_url }}</div>
+        <div class="actions">
+          <button type="button" class="btn-ghost" id="copyBtn">复制</button>
+          <button type="button" class="btn-ghost" id="refreshBtn">刷新</button>
+        </div>
+      </div>
+      <p class="muted" style="margin: 0;">手机扫码用终端二维码；或直接输入地址。</p>
+    </section>
+
+    <section class="card">
+      <h2>上传到电脑</h2>
+      <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data">
+        <div class="drop" id="drop">
+          <div class="statusline">
+            <div class="muted" id="pickHint">拖拽文件到这里，或点下面选择文件</div>
+            <div class="chip" id="selChip" style="display:none;"><span class="dot"></span><span id="selText"></span></div>
+          </div>
+          <input id="fileInput" type="file" name="file" multiple />
+          <div class="meter" id="meter" style="display:none;"><div class="bar" id="bar"></div></div>
+        </div>
+        <div class="actions" style="margin-top: 12px;">
+          <button type="submit" class="btn-primary" id="uploadBtn">上传</button>
+          <button type="button" class="btn-ghost btn-danger" id="clearBtn">清空选择</button>
+        </div>
+        <p class="muted" id="status" style="margin: 10px 0 0;"></p>
+      </form>
+    </section>
+  </div>
+
+  <section class="card filecard">
+    <div class="toolbar">
+      <h2 style="margin:0;">共享目录文件</h2>
+      <div class="search">
+        <input id="searchInput" placeholder="搜索文件名…" autocomplete="off" spellcheck="false"/>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>文件</th><th>大小</th><th>修改时间</th></tr>
+      </thead>
+      <tbody id="fileList">
+        {% for e in entries %}
+        <tr data-name="{{ e.name }}">
+          <td class="fname"><a href="/files/{{ e.name | urlencode }}">{{ e.name }}</a></td>
+          <td class="muted">{{ e.size }}</td>
+          <td class="muted">{{ e.mtime }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan=3 class=muted>暂无文件</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <div class="foot">
+    <div>共享目录：{{ shared_dir }}</div>
+    <div class="muted">提示：上传后自动刷新</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function() {
+  const baseUrl = {{ base_url | tojson }};
+  const toast = document.getElementById('toast');
+  const copyBtn = document.getElementById('copyBtn');
+  const refreshBtn = document.getElementById('refreshBtn');
+  const drop = document.getElementById('drop');
+  const input = document.getElementById('fileInput');
+  const status = document.getElementById('status');
+  const uploadForm = document.getElementById('uploadForm');
+  const uploadBtn = document.getElementById('uploadBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const meter = document.getElementById('meter');
+  const bar = document.getElementById('bar');
+  const selChip = document.getElementById('selChip');
+  const selText = document.getElementById('selText');
+  const searchInput = document.getElementById('searchInput');
+  const fileList = document.getElementById('fileList');
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove('show'), 1400);
+  }
+
+  function addFileRow(entry) {
+    const row = document.createElement('tr');
+    row.dataset.name = entry.name;
+    row.innerHTML = `
+      <td class="fname"><a href="/files/${encodeURIComponent(entry.name)}">${entry.name}</a></td>
+      <td class="muted">${entry.size}</td>
+      <td class="muted">${entry.mtime}</td>
+    `;
+    fileList.insertBefore(row, fileList.firstChild);
+  }
+
+  function updateFileCount() {
+    const count = fileList.querySelectorAll('tr').length;
+    document.querySelector('.chip span:last-child').textContent = count + ' 个文件';
+  }
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(baseUrl);
+      showToast('已复制地址');
+    } catch (e) {
+      window.prompt('复制这个地址：', baseUrl);
+    }
+  });
+
+  refreshBtn.addEventListener('click', () => location.reload());
+
+  function syncSelectedHint() {
+    const n = input.files && input.files.length ? input.files.length : 0;
+    if (n) {
+      selChip.style.display = 'inline-flex';
+      selText.textContent = n + ' 个文件';
+      status.textContent = '';
+    } else {
+      selChip.style.display = 'none';
+      status.textContent = '';
+    }
+  }
+
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('dragover'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    drop.classList.remove('dragover');
+    if (e.dataTransfer && e.dataTransfer.files) {
+      input.files = e.dataTransfer.files;
+      syncSelectedHint();
+    }
+  });
+  input.addEventListener('change', syncSelectedHint);
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+    syncSelectedHint();
+    meter.style.display = 'none';
+    bar.style.width = '0%';
+  });
+
+  uploadForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!input.files || !input.files.length) {
+      status.textContent = '请先选择文件';
+      return;
+    }
+
+    uploadBtn.disabled = true;
+    clearBtn.disabled = true;
+    meter.style.display = 'block';
+    bar.style.width = '0%';
+    status.textContent = '上传中…';
+
+    const fd = new FormData(uploadForm);
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/upload');
+    xhr.upload.onprogress = (ev) => {
+      if (!ev.lengthComputable) return;
+      const p = Math.max(0, Math.min(100, Math.round((ev.loaded / ev.total) * 100)));
+      bar.style.width = p + '%';
+    };
+    xhr.onload = () => {
+      const ok = xhr.status >= 200 && xhr.status < 400;
+      if (ok) {
+        bar.style.width = '100%';
+        showToast('上传完成');
+        fetch('/api/files')
+          .then(r => r.json())
+          .then(data => {
+            fileList.innerHTML = '';
+            if (data.entries.length === 0) {
+              fileList.innerHTML = '<tr><td colspan=3 class=muted>暂无文件</td></tr>';
+            } else {
+              data.entries.forEach(entry => addFileRow(entry));
+            }
+            updateFileCount();
+            input.value = '';
+            syncSelectedHint();
+            meter.style.display = 'none';
+            bar.style.width = '0%';
+          })
+          .catch(() => location.reload());
+      } else {
+        status.textContent = '上传失败：' + xhr.status;
+        uploadBtn.disabled = false;
+        clearBtn.disabled = false;
+      }
+    };
+    xhr.onerror = () => {
+      status.textContent = '上传失败：网络错误';
+      uploadBtn.disabled = false;
+      clearBtn.disabled = false;
+    };
+    xhr.send(fd);
+  });
+
+  searchInput.addEventListener('input', () => {
+    const q = (searchInput.value || '').toLowerCase().trim();
+    const rows = fileList.querySelectorAll('tr');
+    rows.forEach((tr) => {
+      const a = tr.querySelector('td a');
+      const name = a ? (a.textContent || '') : '';
+      tr.style.display = !q || name.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  syncSelectedHint();
+})();
+</script>
+</body>
+</html>
